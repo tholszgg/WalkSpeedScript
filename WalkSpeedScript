@@ -1,0 +1,38 @@
+local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(function(character)
+		-- รอให้ Humanoid โหลดเสร็จก่อน
+		local humanoid = character:WaitForChild("Humanoid")
+		
+		-- สร้าง UI
+		local screenGui = Instance.new("ScreenGui")
+		screenGui.Name = "SpeedGui"
+		screenGui.Parent = player:WaitForChild("PlayerGui")
+		screenGui.ResetOnSpawn = false
+
+		local button = Instance.new("TextButton")
+		button.Size = UDim2.new(0, 150, 0, 50)
+		button.Position = UDim2.new(0.5, -75, 0.8, 0)
+		button.Text = "Speed: off"
+		button.Draggable = true -- เพิ่มให้ลากปุ่มได้ตามที่ต้องการ
+		button.Parent = screenGui
+
+		local isFast = false
+
+		button.MouseButton1Click:Connect(function()
+			-- เช็คอีกครั้งว่าตัวละครยังอยู่ไหมก่อนเปลี่ยนความเร็ว
+			if character and character:FindFirstChild("Humanoid") then
+				if not isFast then
+					character.Humanoid.WalkSpeed = 80
+					isFast = true
+					button.Text = "Speed: on"
+				else
+					character.Humanoid.WalkSpeed = 16
+					isFast = false
+					button.Text = "Speed: off"
+				end
+			end
+		end)
+	end)
+end)
